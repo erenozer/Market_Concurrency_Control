@@ -272,7 +272,7 @@ void* process_product_request(void* arg) {
     }
 
     // Decide randomly whether to proceed to payment or allow timeout to expire
-    int will_purchase = rand % 2;  // 50% chance to purchase
+    int will_purchase = rand() % 2;  // 50% chance to purchase
     if (!will_purchase) {
         // Customer will not purchase; wait until reservation timeout to expire
         long now = get_timestamp_ms();
@@ -313,7 +313,7 @@ int main() {
     // Seed random number generator
     srand(time(NULL));
     
-    // Read and process requests
+    // Read and process requests by groups
     FILE* file = fopen("input.txt", "r");
     if (!file) {
         perror("Error opening input file");
@@ -322,18 +322,28 @@ int main() {
     }
     
     char line[256];
-    pthread_t* threads = malloc(100 * sizeof(pthread_t));
-    int thread_count = 0;
-    
     // Skip configuration lines
     for (int i = 0; i < 5; i++) {
         fgets(line, sizeof(line), file);
     }
-    
-    // Process requests
+
+    pthread_t* threads = malloc(100 * sizeof(pthread_t));
+    int thread_count = 0;
+    ProductRequest* group_requests[100];
+    int group_size = 0;
+
     while (fgets(line, sizeof(line), file)) {
-        if (line[0] == '\n') continue;
-        
+        // Group separator on blank line
+        if (line[0] == '\n' || line[0] == '\r') {
+            // spawn threads for current group
+            for (int i = 0; i < group_size; i++) {
+                pthread_create(&threads[thread_count++], NULL,
+                               process_product_request, group_requests[i]);
+            }
+            group_size = 0;
+            continue;
+        }
+        // parse request line
         int customer_id, product_id, quantity;
         if (sscanf(line, "%d,%d,%d", &customer_id, &product_id, &quantity) == 3) {
             ProductRequest* request = malloc(sizeof(ProductRequest));
@@ -341,23 +351,22 @@ int main() {
             request->product_id = product_id;
             request->quantity = quantity;
             request->is_reserved = 0;
-            
-            pthread_create(&threads[thread_count++], NULL, process_product_request, request);
-            
-            // Add small delay between requests
-            usleep(1000);
+            group_requests[group_size++] = request;
         }
     }
-    
+    // spawn any remaining in last group
+    for (int i = 0; i < group_size; i++) {
+        pthread_create(&threads[thread_count++], NULL,
+                       process_product_request, group_requests[i]);
+    }
+
     // Wait for all threads to complete
     for (int i = 0; i < thread_count; i++) {
         pthread_join(threads[i], NULL);
     }
-    
-    // Cleanup
+
     free(threads);
     fclose(file);
     cleanup_system();
-    
     return 0;
 }
