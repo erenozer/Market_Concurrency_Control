@@ -34,25 +34,84 @@ typedef struct {
     int capacity;
 } RequestGroup;
 
-// Global variables
-extern SystemConfig config;
-extern int* stock;                    // Current stock levels
-extern pthread_mutex_t* stock_mutex;  // Mutex for each product
-extern pthread_mutex_t payment_mutex; // Mutex for payment section
-extern pthread_cond_t payment_cond;   // Condition variable for payment slots
-extern int available_payment_slots;   // Available payment slots
-extern pthread_mutex_t log_mutex;     // Mutex for logging
+/* Global variables */
 
-// Function declarations
-void init_system(void);
-void cleanup_system(void);
-void read_config_file(const char* filename);
-long get_timestamp_ms(void);
-void log_action(const char* format, ...);
-char* get_stock_status(void);
-int try_reserve_product(ProductRequest* request);
-int try_purchase_product(ProductRequest* request);
-void release_product(ProductRequest* request);
-void* process_product_request(void* arg);
+// System configuration
+extern SystemConfig config;
+
+// Product stock and mutexes
+extern int* productStock;
+
+// Mutex for product stock
+extern pthread_mutex_t* stockMutex;
+
+// Mutex for payment processing
+extern pthread_mutex_t paymentMutex;
+
+// Condition variable for payment processing 
+extern pthread_cond_t paymentCond;
+
+// Mutex for the log.txt file
+extern pthread_mutex_t logMutex;
+
+// Number of available payment slots (predefined in the input file)
+extern int availablePaymentSlots;
+
+// Log file pointer
+extern FILE* logFile;
+
+/* Product reservation tracking */
+
+// Reservation expiry list which tracks the expiry times of reservations
+extern long** reservationExpiryList;
+
+// Number of reservations for each product
+extern int* reservationCount;
+
+// Capacity of the reservation expiry list for each product
+extern int* reservationCapacity;
+
+// Mutex for reservation tracking
+extern pthread_mutex_t* reservationMutex;
+
+// Reservation tracking functions
+void addReservation(int productId, long expiry);
+void removeReservation(int productId, long expiry);
+
+/* Input file read functions */
+
+// Read configuration from input file
+void readConfigFile(const char* filename);
+
+// Function to parse the input file and create request groups, reads the input file and create groups of product requests
+// These groups are then processed by the system in the main function
+void parseRequestGroups(const char* filename, RequestGroup** out_groups, int* out_count);
+
+/* Resource & system management functions */
+
+// Initialize the system and allocate resources
+void initSystem(void);
+// Cleanup system resources
+void cleanupSystem(void);
+
+// Get the current timestamp in milliseconds
+long getTimestampMs(void);
+
+// Logs the actions into terminal & log.txt file with different log messages that are provided
+void logAction(const char* format, ...);
+// Get the current stock status as a string
+char* getStockStatus(void);
+
+// Try to reserve a product for a customer if available
+int tryReserveProduct(ProductRequest* request);
+
+// Try to purchase a product for a customer if available
+int tryPurchaseProduct(ProductRequest* request);
+
+// Release a product back to stock after purchase or timeout
+void releaseProduct(ProductRequest* request);
+
+// Process a product request in a separate thread
+void* processProductRequest(void* arg);
 
 #endif // MARKET_SIM_H

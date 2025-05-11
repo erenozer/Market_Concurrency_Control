@@ -1,0 +1,16 @@
+[1746972575529] Initial Stock: [product 0: 5, product 1: 5, product 2: 5]
+[1746972575531] Customer 1 tried to add product 1 (qty: 1) to cart | Stock: [product 0: 5, product 1: 4, product 2: 5]
+[1746972575531] Customer 1 tried to add product 0 (qty: 2) to cart | Stock: [product 0: 3, product 1: 4, product 2: 5]
+[1746972575532] Customer 1 attempted to purchase product 0 (qty: 2) | Stock: [product 0: 3, product 1: 4, product 2: 5]
+[1746972575532] Customer 2 tried to add product 0 (qty: 1) to cart | Stock: [product 0: 2, product 1: 4, product 2: 5]
+[1746972575532] Customer 2 attempted to purchase product 0 (qty: 1) | Stock: [product 0: 2, product 1: 4, product 2: 5]
+[1746972575533] Customer 3 tried to add product 0 (qty: 3) but only 2 units were available | Stock: [product 0: 2, product 1: 4, product 2: 5]
+[1746972575533] Product 0 is currently reserved. Try again in 9998 milliseconds.
+[1746972575533] Customer 4 tried to add product 0 (qty: 1) to cart | Stock: [product 0: 1, product 1: 4, product 2: 5]
+[1746972575536] Customer 5 tried to add product 2 (qty: 2) to cart | Stock: [product 0: 1, product 1: 4, product 2: 3]
+[1746972575536] Customer 5 attempted to purchase product 2 (qty: 2) | Stock: [product 0: 1, product 1: 4, product 2: 3]
+[1746972575536] Customer 5 couldn't purchase product 2 (qty: 2) and had to wait! (maximum number of concurrent payments reached!)
+[1746972575634] Customer 1 purchased product 0 (qty: 2) | Stock: [product 0: 1, product 1: 4, product 2: 3]
+[1746972575635] Customer 2 purchased product 0 (qty: 1) | Stock: [product 0: 1, product 1: 4, product 2: 3]
+[1746972575635] Customer 5 (automatically) retried purchasing product 2 (qty: 2) | Stock: [product 0: 1, product 1: 4, product 2: 3]
+[1746972575737] Customer 5 purchased product 2 (qty: 2) | Stock: [product 0: 1, product 1: 4, product 2: 3]
