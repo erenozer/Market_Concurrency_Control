@@ -21,16 +21,26 @@ long get_timestamp_ms() {
 // Logging function with timestamp
 void log_action(const char* format, ...) {
     pthread_mutex_lock(&log_mutex);
-    
-    long timestamp = get_timestamp_ms();
-    printf("[%ld] ", timestamp);
+    /*
+    long timestamp = time(NULL);
+    struct tm* tm_info = localtime(&timestamp);
+    char buffer[26];
+    strftime(buffer, 26, "%Y-%m-%d %H:%M:%S", tm_info);
+    printf("%s ", buffer);
+    */
+
+    long time = get_timestamp_ms();
+    printf("[%ld] ", time);    
     
     va_list args;
     va_start(args, format);
     vprintf(format, args);
     va_end(args);
     
-    printf("\n");
+    // Only print newline if the format doesn't end with one
+    if (format[strlen(format) - 1] != '\n') {
+        printf("\n");
+    }
     fflush(stdout);
     
     pthread_mutex_unlock(&log_mutex);
@@ -57,8 +67,7 @@ void init_system(void) {
     available_payment_slots = config.max_concurrent_payments;
     
     // Print initial stock
-    log_action("Initial Stock: [product 0: %d, product 1: %d, product 2: %d]", 
-               stock[0], stock[1], stock[2]);
+    log_action("Initial Stock: [%s]", get_stock_status());
 }
 
 // Cleanup system resources
@@ -169,9 +178,11 @@ void read_config_file(const char* filename) {
 }
 
 // Print current stock status
-void print_stock_status(void) {
-    printf("product 0: %d, product 1: %d, product 2: %d]", 
-           stock[0], stock[1], stock[2]);
+char* get_stock_status(void) {
+    static char buffer[100];
+    snprintf(buffer, sizeof(buffer), "product 0: %d, product 1: %d, product 2: %d", 
+             stock[0], stock[1], stock[2]);
+    return buffer;
 }
 
 // Try to reserve a product
@@ -183,18 +194,16 @@ int try_reserve_product(ProductRequest* request) {
         request->reservation_time = get_timestamp_ms();
         request->is_reserved = 1;
         
-        log_action("Customer %d tried to add product %d (qty: %d) to cart | Stock: [", 
-                  request->customer_id, request->product_id, request->quantity);
-        print_stock_status();
+        log_action("Customer %d tried to add product %d (qty: %d) to cart | Stock: [%s]", 
+                  request->customer_id, request->product_id, request->quantity, get_stock_status());
         
         pthread_mutex_unlock(&stock_mutex[request->product_id]);
         return 1;
     }
     
-    log_action("Customer %d tried to add product %d (qty: %d) but only %d units were available | Stock: [", 
+    log_action("Customer %d tried to add product %d (qty: %d) but only %d units were available | Stock: [%s]", 
               request->customer_id, request->product_id, request->quantity, 
-              stock[request->product_id]);
-    print_stock_status();
+              stock[request->product_id], get_stock_status());
     
     pthread_mutex_unlock(&stock_mutex[request->product_id]);
     return 0;
@@ -221,9 +230,8 @@ int try_purchase_product(ProductRequest* request) {
             return 0;
         }
         
-        log_action("Customer %d (automatically) retried purchasing product %d (qty: %d) | Stock: [", 
-                  request->customer_id, request->product_id, request->quantity);
-        print_stock_status();
+        log_action("Customer %d (automatically) retried purchasing product %d (qty: %d) | Stock: [%s]", 
+                  request->customer_id, request->product_id, request->quantity, get_stock_status());
     }
     
     available_payment_slots--;
@@ -247,9 +255,8 @@ void release_product(ProductRequest* request) {
     stock[request->product_id] += request->quantity;
     request->is_reserved = 0;
     
-    log_action("Product %d (qty: %d) returned to the stock! | Stock: [", 
-              request->product_id, request->quantity);
-    print_stock_status();
+    log_action("Product %d (qty: %d) returned to the stock! | Stock: [%s]", 
+              request->product_id, request->quantity, get_stock_status());
     
     pthread_mutex_unlock(&stock_mutex[request->product_id]);
 }
@@ -261,22 +268,19 @@ void* process_product_request(void* arg) {
     // Try to reserve the product
     if (!try_reserve_product(request)) {
         if (request->customer_id == 3) {
-            log_action("Customer %d retry attempt failed - product already reserved (or purchased) by another customer | Stock: [", 
-                      request->customer_id);
-            print_stock_status();
+            log_action("Customer %d retry attempt failed - product already reserved (or purchased) by another customer | Stock: [%s]", 
+                      request->customer_id, get_stock_status());
         }
         free(request);
         return NULL;
     }
     
-    log_action("Customer %d attempted to purchase product %d (qty: %d) | Stock: [", 
-              request->customer_id, request->product_id, request->quantity);
-    print_stock_status();
+    log_action("Customer %d attempted to purchase product %d (qty: %d) | Stock: [%s]", 
+              request->customer_id, request->product_id, request->quantity, get_stock_status());
     
     if (try_purchase_product(request)) {
-        log_action("Customer %d purchased product %d (qty: %d) | Stock: [", 
-                  request->customer_id, request->product_id, request->quantity);
-        print_stock_status();
+        log_action("Customer %d purchased product %d (qty: %d) | Stock: [%s]", 
+                  request->customer_id, request->product_id, request->quantity, get_stock_status());
     } else {
         log_action("Customer %d could not purchase product %d (qty: %d) in time. Timeout is expired!!!\n", 
                   request->customer_id, request->product_id, request->quantity);
@@ -291,12 +295,9 @@ int main() {
     // Read configuration
     read_config_file("input.txt");
     
-    // Initialize system
+    // Initialize system & print initial stock
     init_system();
-    
-    // Print initial stock
-    log_action("Initial Stock: [");
-    print_stock_status();
+
     
     // Seed random number generator
     srand(time(NULL));

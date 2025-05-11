@@ -38,12 +38,13 @@ extern pthread_mutex_t log_mutex;     // Mutex for logging
 // Function declarations
 void init_system(void);
 void cleanup_system(void);
-void* process_product_request(void* arg);
-void log_action(const char* format, ...);
-int try_reserve_product(ProductRequest* request);
-void release_product(ProductRequest* request);
-int try_purchase_product(ProductRequest* request);
 void read_config_file(const char* filename);
-void print_stock_status(void);
+long get_timestamp_ms(void);
+void log_action(const char* format, ...);
+char* get_stock_status(void);
+int try_reserve_product(ProductRequest* request);
+int try_purchase_product(ProductRequest* request);
+void release_product(ProductRequest* request);
+void* process_product_request(void* arg);
 
-#endif // MARKET_SIM_H 
+#endif // MARKET_SIM_H
