@@ -2,13 +2,13 @@ all: compile run
 
 compile: studentID_market_sim.c market_sim.h
 	@echo "-----------------------------------------"
-	@echo "Compiling market simulator..."
+	@echo "Compiling..."
 	@gcc -o market_sim studentID_market_sim.c -pthread
 	@echo "Compilation completed."
 
 run: market_sim
 	@echo "-----------------------------------------"
-	@echo "Running the market simulator..."
+	@echo "Running the program..."
 	@echo "======================================================================="
 	@./market_sim
 	@echo "======================================================================="
