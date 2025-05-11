@@ -21,13 +21,6 @@ long get_timestamp_ms() {
 // Logging function with timestamp
 void log_action(const char* format, ...) {
     pthread_mutex_lock(&log_mutex);
-    /*
-    long timestamp = time(NULL);
-    struct tm* tm_info = localtime(&timestamp);
-    char buffer[26];
-    strftime(buffer, 26, "%Y-%m-%d %H:%M:%S", tm_info);
-    printf("%s ", buffer);
-    */
 
     long time = get_timestamp_ms();
     printf("[%ld] ", time);    
@@ -234,6 +227,7 @@ int try_purchase_product(ProductRequest* request) {
                   request->customer_id, request->product_id, request->quantity, get_stock_status());
     }
     
+    // Reserve a payment slot 
     available_payment_slots--;
     pthread_mutex_unlock(&payment_mutex);
     
@@ -267,26 +261,43 @@ void* process_product_request(void* arg) {
     
     // Try to reserve the product
     if (!try_reserve_product(request)) {
-        if (request->customer_id == 3) {
+        // Schedule one retry after reservation timeout
+        usleep(config.reservation_timeout_ms * 1000);
+        if (!try_reserve_product(request)) {
             log_action("Customer %d retry attempt failed - product already reserved (or purchased) by another customer | Stock: [%s]", 
                       request->customer_id, get_stock_status());
+            free(request);
+            return NULL;
         }
+    }
+
+    // Decide randomly whether to proceed to payment or allow timeout to expire
+    int will_purchase = 1;  // 50% chance to purchase
+    if (!will_purchase) {
+        // Customer will not purchase; wait until reservation timeout to expire
+        long now = get_timestamp_ms();
+        long elapsed = now - request->reservation_time;
+        long remaining = config.reservation_timeout_ms - elapsed;
+        if (remaining > 0) {
+            usleep(remaining * 1000);
+        }
+        log_action("Customer %d did not complete purchase in time. Timeout expired.", request->customer_id);
+        release_product(request);
         free(request);
         return NULL;
     }
-    
+
+    // Customer decided to attempt purchase
     log_action("Customer %d attempted to purchase product %d (qty: %d) | Stock: [%s]", 
               request->customer_id, request->product_id, request->quantity, get_stock_status());
-    
     if (try_purchase_product(request)) {
         log_action("Customer %d purchased product %d (qty: %d) | Stock: [%s]", 
                   request->customer_id, request->product_id, request->quantity, get_stock_status());
     } else {
-        log_action("Customer %d could not purchase product %d (qty: %d) in time. Timeout is expired!!!\n", 
+        log_action("Customer %d could not purchase product %d (qty: %d) in time. Timeout is expired.", 
                   request->customer_id, request->product_id, request->quantity);
         release_product(request);
     }
-    
     free(request);
     return NULL;
 }

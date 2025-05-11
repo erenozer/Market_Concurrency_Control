@@ -23,7 +23,7 @@ typedef struct {
     int product_id;
     int quantity;
     long reservation_time;  // Timestamp when product was reserved
-    int is_reserved;       // Flag to track if product is in cart
+    int is_reserved;        // Flag to track if product is in cart
 } ProductRequest;
 
 // Global variables
