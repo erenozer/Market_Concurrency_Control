@@ -114,4 +114,4 @@ void releaseProduct(ProductRequest* request);
 // Process a product request in a separate thread
 void* processProductRequest(void* arg);
 
-#endif // MARKET_SIM_H
+#endif /* MARKET_SIM_H */

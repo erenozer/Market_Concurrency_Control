@@ -1,16 +1,91 @@
-[1746972575529] Initial Stock: [product 0: 5, product 1: 5, product 2: 5]
-[1746972575531] Customer 1 tried to add product 1 (qty: 1) to cart | Stock: [product 0: 5, product 1: 4, product 2: 5]
-[1746972575531] Customer 1 tried to add product 0 (qty: 2) to cart | Stock: [product 0: 3, product 1: 4, product 2: 5]
-[1746972575532] Customer 1 attempted to purchase product 0 (qty: 2) | Stock: [product 0: 3, product 1: 4, product 2: 5]
-[1746972575532] Customer 2 tried to add product 0 (qty: 1) to cart | Stock: [product 0: 2, product 1: 4, product 2: 5]
-[1746972575532] Customer 2 attempted to purchase product 0 (qty: 1) | Stock: [product 0: 2, product 1: 4, product 2: 5]
-[1746972575533] Customer 3 tried to add product 0 (qty: 3) but only 2 units were available | Stock: [product 0: 2, product 1: 4, product 2: 5]
-[1746972575533] Product 0 is currently reserved. Try again in 9998 milliseconds.
-[1746972575533] Customer 4 tried to add product 0 (qty: 1) to cart | Stock: [product 0: 1, product 1: 4, product 2: 5]
-[1746972575536] Customer 5 tried to add product 2 (qty: 2) to cart | Stock: [product 0: 1, product 1: 4, product 2: 3]
-[1746972575536] Customer 5 attempted to purchase product 2 (qty: 2) | Stock: [product 0: 1, product 1: 4, product 2: 3]
-[1746972575536] Customer 5 couldn't purchase product 2 (qty: 2) and had to wait! (maximum number of concurrent payments reached!)
-[1746972575634] Customer 1 purchased product 0 (qty: 2) | Stock: [product 0: 1, product 1: 4, product 2: 3]
-[1746972575635] Customer 2 purchased product 0 (qty: 1) | Stock: [product 0: 1, product 1: 4, product 2: 3]
-[1746972575635] Customer 5 (automatically) retried purchasing product 2 (qty: 2) | Stock: [product 0: 1, product 1: 4, product 2: 3]
-[1746972575737] Customer 5 purchased product 2 (qty: 2) | Stock: [product 0: 1, product 1: 4, product 2: 3]
+[1746977377664] Initial Stock: [product 0: 82, product 1: 82, product 2: 82, product 3: 82, product 4: 82, product 5: 82, product 6: 82, product 7: 82, product 8: 82, product 9: 82, product 10: 82]
+[1746977377667] Customer 7 tried to add product 5 (qty: 0) to cart | Stock: [product 0: 82, product 1: 82, product 2: 82, product 3: 82, product 4: 82, product 5: 82, product 6: 82, product 7: 82, product 8: 82, product 9: 82, product 10: 82]
+[1746977377667] Customer 7 tried to add product 4 (qty: 7) to cart | Stock: [product 0: 82, product 1: 74, product 2: 82, product 3: 82, product 4: 75, product 5: 82, product 6: 82, product 7: 82, product 8: 82, product 9: 82, product 10: 54]
+[1746977377667] Customer 7 attempted to purchase product 4 (qty: 7) | Stock: [product 0: 82, product 1: 74, product 2: 82, product 3: 82, product 4: 75, product 5: 82, product 6: 82, product 7: 82, product 8: 82, product 9: 82, product 10: 54]
+[1746977377667] Customer 7 attempted to purchase product 5 (qty: 0) | Stock: [product 0: 82, product 1: 74, product 2: 82, product 3: 82, product 4: 75, product 5: 82, product 6: 82, product 7: 82, product 8: 82, product 9: 82, product 10: 54]
+[1746977377667] Customer 6 tried to add product 1 (qty: 8) to cart | Stock: [product 0: 82, product 1: 74, product 2: 82, product 3: 82, product 4: 75, product 5: 82, product 6: 82, product 7: 82, product 8: 82, product 9: 82, product 10: 54]
+[1746977377667] Customer 6 attempted to purchase product 1 (qty: 8) | Stock: [product 0: 82, product 1: 74, product 2: 82, product 3: 82, product 4: 75, product 5: 82, product 6: 82, product 7: 82, product 8: 82, product 9: 82, product 10: 54]
+[1746977377667] Customer 6 couldn't purchase product 1 (qty: 8) and had to wait! (maximum number of concurrent payments reached!)
+[1746977377668] Customer 4 tried to add product 1 (qty: 28) to cart | Stock: [product 0: 82, product 1: 46, product 2: 82, product 3: 82, product 4: 75, product 5: 82, product 6: 82, product 7: 82, product 8: 82, product 9: 82, product 10: 54]
+[1746977377668] Customer 0 tried to add product 10 (qty: 28) to cart | Stock: [product 0: 82, product 1: 46, product 2: 82, product 3: 82, product 4: 75, product 5: 82, product 6: 82, product 7: 82, product 8: 82, product 9: 82, product 10: 54]
+[1746977377668] Customer 0 attempted to purchase product 10 (qty: 28) | Stock: [product 0: 82, product 1: 46, product 2: 82, product 3: 82, product 4: 75, product 5: 82, product 6: 82, product 7: 82, product 8: 82, product 9: 82, product 10: 54]
+[1746977377668] Customer 0 couldn't purchase product 10 (qty: 28) and had to wait! (maximum number of concurrent payments reached!)
+[1746977377669] Customer 6 tried to add product 8 (qty: 36) to cart | Stock: [product 0: 82, product 1: 46, product 2: 82, product 3: 82, product 4: 75, product 5: 82, product 6: 82, product 7: 82, product 8: 46, product 9: 82, product 10: 54]
+[1746977377669] Customer 0 tried to add product 7 (qty: 17) to cart | Stock: [product 0: 82, product 1: 46, product 2: 82, product 3: 82, product 4: 75, product 5: 82, product 6: 82, product 7: 65, product 8: 46, product 9: 82, product 10: 54]
+[1746977377669] Customer 0 attempted to purchase product 7 (qty: 17) | Stock: [product 0: 82, product 1: 46, product 2: 82, product 3: 82, product 4: 75, product 5: 82, product 6: 82, product 7: 65, product 8: 46, product 9: 82, product 10: 54]
+[1746977377669] Customer 0 couldn't purchase product 7 (qty: 17) and had to wait! (maximum number of concurrent payments reached!)
+[1746977377671] Customer 11 tried to add product 2 (qty: 12) to cart | Stock: [product 0: 82, product 1: 46, product 2: 70, product 3: 82, product 4: 75, product 5: 82, product 6: 82, product 7: 65, product 8: 46, product 9: 82, product 10: 54]
+[1746977377671] Customer 11 attempted to purchase product 2 (qty: 12) | Stock: [product 0: 82, product 1: 46, product 2: 70, product 3: 82, product 4: 75, product 5: 82, product 6: 82, product 7: 26, product 8: 46, product 9: 82, product 10: 53]
+[1746977377671] Customer 11 couldn't purchase product 2 (qty: 12) and had to wait! (maximum number of concurrent payments reached!)
+[1746977377671] Customer 9 tried to add product 10 (qty: 1) to cart | Stock: [product 0: 82, product 1: 46, product 2: 70, product 3: 82, product 4: 75, product 5: 82, product 6: 82, product 7: 26, product 8: 46, product 9: 82, product 10: 53]
+[1746977377671] Customer 1 tried to add product 7 (qty: 39) to cart | Stock: [product 0: 82, product 1: 46, product 2: 70, product 3: 82, product 4: 75, product 5: 82, product 6: 82, product 7: 26, product 8: 46, product 9: 82, product 10: 53]
+[1746977377673] Customer 0 tried to add product 5 (qty: 24) to cart | Stock: [product 0: 82, product 1: 46, product 2: 70, product 3: 82, product 4: 75, product 5: 58, product 6: 82, product 7: 26, product 8: 46, product 9: 82, product 10: 53]
+[1746977377673] Customer 0 attempted to purchase product 5 (qty: 24) | Stock: [product 0: 82, product 1: 46, product 2: 70, product 3: 82, product 4: 75, product 5: 58, product 6: 82, product 7: 26, product 8: 46, product 9: 82, product 10: 53]
+[1746977377673] Customer 0 couldn't purchase product 5 (qty: 24) and had to wait! (maximum number of concurrent payments reached!)
+[1746977377674] Customer 9 tried to add product 7 (qty: 34) but only 26 units were available | Stock: [product 0: 82, product 1: 46, product 2: 70, product 3: 82, product 4: 75, product 5: 58, product 6: 82, product 7: 26, product 8: 46, product 9: 82, product 10: 53]
+[1746977377674] Product 7 is currently reserved. Try again in 9995 milliseconds.
+[1746977377675] Customer 1 tried to add product 4 (qty: 36) to cart | Stock: [product 0: 82, product 1: 46, product 2: 70, product 3: 82, product 4: 39, product 5: 58, product 6: 82, product 7: 26, product 8: 46, product 9: 82, product 10: 53]
+[1746977377675] Customer 10 tried to add product 2 (qty: 8) to cart | Stock: [product 0: 82, product 1: 46, product 2: 62, product 3: 81, product 4: 39, product 5: 58, product 6: 82, product 7: 26, product 8: 46, product 9: 82, product 10: 53]
+[1746977377675] Customer 8 tried to add product 3 (qty: 1) to cart | Stock: [product 0: 82, product 1: 46, product 2: 62, product 3: 81, product 4: 39, product 5: 58, product 6: 82, product 7: 26, product 8: 46, product 9: 82, product 10: 53]
+[1746977377677] Customer 8 tried to add product 6 (qty: 6) to cart | Stock: [product 0: 82, product 1: 46, product 2: 62, product 3: 81, product 4: 39, product 5: 58, product 6: 76, product 7: 26, product 8: 46, product 9: 82, product 10: 53]
+[1746977377679] Customer 0 tried to add product 1 (qty: 9) to cart | Stock: [product 0: 82, product 1: 37, product 2: 62, product 3: 81, product 4: 39, product 5: 58, product 6: 76, product 7: 26, product 8: 46, product 9: 82, product 10: 53]
+[1746977377679] Customer 8 tried to add product 2 (qty: 40) to cart | Stock: [product 0: 82, product 1: 37, product 2: 22, product 3: 81, product 4: 39, product 5: 58, product 6: 76, product 7: 26, product 8: 46, product 9: 82, product 10: 53]
+[1746977377681] Customer 10 tried to add product 1 (qty: 4) to cart | Stock: [product 0: 82, product 1: 33, product 2: 22, product 3: 81, product 4: 39, product 5: 58, product 6: 76, product 7: 26, product 8: 46, product 9: 82, product 10: 53]
+[1746977377681] Customer 6 tried to add product 6 (qty: 29) to cart | Stock: [product 0: 82, product 1: 33, product 2: 12, product 3: 81, product 4: 10, product 5: 37, product 6: 47, product 7: 26, product 8: 13, product 9: 82, product 10: 53]
+[1746977377681] Customer 9 tried to add product 4 (qty: 29) to cart | Stock: [product 0: 82, product 1: 33, product 2: 12, product 3: 81, product 4: 10, product 5: 37, product 6: 47, product 7: 26, product 8: 13, product 9: 82, product 10: 53]
+[1746977377681] Customer 9 attempted to purchase product 4 (qty: 29) | Stock: [product 0: 82, product 1: 33, product 2: 12, product 3: 81, product 4: 10, product 5: 37, product 6: 47, product 7: 26, product 8: 13, product 9: 82, product 10: 53]
+[1746977377681] Customer 9 couldn't purchase product 4 (qty: 29) and had to wait! (maximum number of concurrent payments reached!)
+[1746977377681] Customer 0 tried to add product 2 (qty: 10) to cart | Stock: [product 0: 82, product 1: 33, product 2: 12, product 3: 81, product 4: 10, product 5: 37, product 6: 47, product 7: 26, product 8: 13, product 9: 82, product 10: 53]
+[1746977377682] Customer 2 tried to add product 1 (qty: 39) but only 33 units were available | Stock: [product 0: 82, product 1: 33, product 2: 12, product 3: 81, product 4: 10, product 5: 37, product 6: 47, product 7: 26, product 8: 13, product 9: 82, product 10: 53]
+[1746977377682] Product 1 is currently reserved. Try again in 9985 milliseconds.
+[1746977377682] Customer 1 tried to add product 8 (qty: 33) to cart | Stock: [product 0: 82, product 1: 33, product 2: 12, product 3: 81, product 4: 10, product 5: 37, product 6: 47, product 7: 26, product 8: 13, product 9: 82, product 10: 53]
+[1746977377682] Customer 1 attempted to purchase product 8 (qty: 33) | Stock: [product 0: 82, product 1: 33, product 2: 12, product 3: 81, product 4: 10, product 5: 37, product 6: 47, product 7: 26, product 8: 13, product 9: 82, product 10: 53]
+[1746977377682] Customer 1 couldn't purchase product 8 (qty: 33) and had to wait! (maximum number of concurrent payments reached!)
+[1746977377682] Customer 10 tried to add product 5 (qty: 21) to cart | Stock: [product 0: 82, product 1: 33, product 2: 12, product 3: 81, product 4: 10, product 5: 37, product 6: 47, product 7: 26, product 8: 13, product 9: 82, product 10: 53]
+[1746977377768] Customer 7 purchased product 4 (qty: 7) | Stock: [product 0: 82, product 1: 33, product 2: 12, product 3: 81, product 4: 10, product 5: 37, product 6: 47, product 7: 26, product 8: 13, product 9: 82, product 10: 53]
+[1746977377768] Customer 7 purchased product 5 (qty: 0) | Stock: [product 0: 82, product 1: 33, product 2: 12, product 3: 81, product 4: 10, product 5: 37, product 6: 47, product 7: 26, product 8: 13, product 9: 82, product 10: 53]
+[1746977377768] Customer 6 (automatically) retried purchasing product 1 (qty: 8) | Stock: [product 0: 82, product 1: 33, product 2: 12, product 3: 81, product 4: 10, product 5: 37, product 6: 47, product 7: 26, product 8: 13, product 9: 82, product 10: 53]
+[1746977377768] Customer 0 (automatically) retried purchasing product 10 (qty: 28) | Stock: [product 0: 82, product 1: 33, product 2: 12, product 3: 81, product 4: 10, product 5: 37, product 6: 47, product 7: 26, product 8: 13, product 9: 82, product 10: 53]
+[1746977377869] Customer 6 purchased product 1 (qty: 8) | Stock: [product 0: 82, product 1: 33, product 2: 12, product 3: 81, product 4: 10, product 5: 37, product 6: 47, product 7: 26, product 8: 13, product 9: 82, product 10: 53]
+[1746977377869] Customer 0 purchased product 10 (qty: 28) | Stock: [product 0: 82, product 1: 33, product 2: 12, product 3: 81, product 4: 10, product 5: 37, product 6: 47, product 7: 26, product 8: 13, product 9: 82, product 10: 53]
+[1746977377869] Customer 11 (automatically) retried purchasing product 2 (qty: 12) | Stock: [product 0: 82, product 1: 33, product 2: 12, product 3: 81, product 4: 10, product 5: 37, product 6: 47, product 7: 26, product 8: 13, product 9: 82, product 10: 53]
+[1746977377869] Customer 0 (automatically) retried purchasing product 7 (qty: 17) | Stock: [product 0: 82, product 1: 33, product 2: 12, product 3: 81, product 4: 10, product 5: 37, product 6: 47, product 7: 26, product 8: 13, product 9: 82, product 10: 53]
+[1746977377975] Customer 0 purchased product 7 (qty: 17) | Stock: [product 0: 82, product 1: 33, product 2: 12, product 3: 81, product 4: 10, product 5: 37, product 6: 47, product 7: 26, product 8: 13, product 9: 82, product 10: 53]
+[1746977377975] Customer 11 purchased product 2 (qty: 12) | Stock: [product 0: 82, product 1: 33, product 2: 12, product 3: 81, product 4: 10, product 5: 37, product 6: 47, product 7: 26, product 8: 13, product 9: 82, product 10: 53]
+[1746977377975] Customer 9 (automatically) retried purchasing product 4 (qty: 29) | Stock: [product 0: 82, product 1: 33, product 2: 12, product 3: 81, product 4: 10, product 5: 37, product 6: 47, product 7: 26, product 8: 13, product 9: 82, product 10: 53]
+[1746977377975] Customer 0 (automatically) retried purchasing product 5 (qty: 24) | Stock: [product 0: 82, product 1: 33, product 2: 12, product 3: 81, product 4: 10, product 5: 37, product 6: 47, product 7: 26, product 8: 13, product 9: 82, product 10: 53]
+[1746977378078] Customer 9 purchased product 4 (qty: 29) | Stock: [product 0: 82, product 1: 33, product 2: 12, product 3: 81, product 4: 10, product 5: 37, product 6: 47, product 7: 26, product 8: 13, product 9: 82, product 10: 53]
+[1746977378079] Customer 0 purchased product 5 (qty: 24) | Stock: [product 0: 82, product 1: 33, product 2: 12, product 3: 81, product 4: 10, product 5: 37, product 6: 47, product 7: 26, product 8: 13, product 9: 82, product 10: 53]
+[1746977378079] Customer 1 (automatically) retried purchasing product 8 (qty: 33) | Stock: [product 0: 82, product 1: 33, product 2: 12, product 3: 81, product 4: 10, product 5: 37, product 6: 47, product 7: 26, product 8: 13, product 9: 82, product 10: 53]
+[1746977378180] Customer 1 purchased product 8 (qty: 33) | Stock: [product 0: 82, product 1: 33, product 2: 12, product 3: 81, product 4: 10, product 5: 37, product 6: 47, product 7: 26, product 8: 13, product 9: 82, product 10: 53]
+[1746977387671] Customer 4 did not complete purchase in time. Timeout expired.
+[1746977387673] Customer 2 tried to add product 1 (qty: 39) but only 33 units were available | Stock: [product 0: 82, product 1: 33, product 2: 12, product 3: 81, product 4: 10, product 5: 37, product 6: 47, product 7: 26, product 8: 13, product 9: 82, product 10: 53]
+[1746977387673] Customer 2 retry attempt failed - product already reserved (or purchased) by another customer | Stock: [product 0: 82, product 1: 33, product 2: 12, product 3: 81, product 4: 10, product 5: 37, product 6: 47, product 7: 26, product 8: 13, product 9: 82, product 10: 53]
+[1746977387674] Customer 1 did not complete purchase in time. Timeout expired.
+[1746977387674] Product 7 (qty: 39) returned to the stock! | Stock: [product 0: 82, product 1: 61, product 2: 12, product 3: 81, product 4: 10, product 5: 37, product 6: 47, product 7: 65, product 8: 13, product 9: 82, product 10: 53]
+[1746977387675] Product 1 (qty: 28) returned to the stock! | Stock: [product 0: 82, product 1: 61, product 2: 12, product 3: 81, product 4: 10, product 5: 37, product 6: 47, product 7: 65, product 8: 13, product 9: 82, product 10: 53]
+[1746977387675] Customer 9 retry cancelled - product 7 was purchased before retry | Stock: [product 0: 82, product 1: 61, product 2: 12, product 3: 81, product 4: 10, product 5: 37, product 6: 47, product 7: 65, product 8: 13, product 9: 82, product 10: 53]
+[1746977387676] Customer 9 did not complete purchase in time. Timeout expired.
+[1746977387676] Product 10 (qty: 1) returned to the stock! | Stock: [product 0: 82, product 1: 61, product 2: 12, product 3: 81, product 4: 10, product 5: 37, product 6: 47, product 7: 65, product 8: 13, product 9: 82, product 10: 54]
+[1746977387676] Customer 1 did not complete purchase in time. Timeout expired.
+[1746977387677] Product 4 (qty: 36) returned to the stock! | Stock: [product 0: 82, product 1: 61, product 2: 12, product 3: 81, product 4: 46, product 5: 37, product 6: 47, product 7: 65, product 8: 13, product 9: 82, product 10: 54]
+[1746977387677] Customer 10 did not complete purchase in time. Timeout expired.
+[1746977387678] Product 2 (qty: 8) returned to the stock! | Stock: [product 0: 82, product 1: 61, product 2: 20, product 3: 81, product 4: 46, product 5: 37, product 6: 47, product 7: 65, product 8: 13, product 9: 82, product 10: 54]
+[1746977387679] Customer 8 did not complete purchase in time. Timeout expired.
+[1746977387679] Product 3 (qty: 1) returned to the stock! | Stock: [product 0: 82, product 1: 61, product 2: 20, product 3: 82, product 4: 46, product 5: 37, product 6: 47, product 7: 65, product 8: 13, product 9: 82, product 10: 54]
+[1746977387679] Customer 8 did not complete purchase in time. Timeout expired.
+[1746977387679] Product 6 (qty: 6) returned to the stock! | Stock: [product 0: 82, product 1: 61, product 2: 20, product 3: 82, product 4: 46, product 5: 37, product 6: 53, product 7: 65, product 8: 13, product 9: 82, product 10: 54]
+[1746977387680] Customer 6 did not complete purchase in time. Timeout expired.
+[1746977387680] Product 8 (qty: 36) returned to the stock! | Stock: [product 0: 82, product 1: 61, product 2: 20, product 3: 82, product 4: 46, product 5: 37, product 6: 53, product 7: 65, product 8: 49, product 9: 82, product 10: 54]
+[1746977387680] Customer 0 did not complete purchase in time. Timeout expired.
+[1746977387680] Product 1 (qty: 9) returned to the stock! | Stock: [product 0: 82, product 1: 70, product 2: 20, product 3: 82, product 4: 46, product 5: 37, product 6: 53, product 7: 65, product 8: 49, product 9: 82, product 10: 54]
+[1746977387681] Customer 8 did not complete purchase in time. Timeout expired.
+[1746977387681] Product 2 (qty: 40) returned to the stock! | Stock: [product 0: 82, product 1: 70, product 2: 60, product 3: 82, product 4: 46, product 5: 37, product 6: 53, product 7: 65, product 8: 49, product 9: 82, product 10: 54]
+[1746977387682] Customer 10 did not complete purchase in time. Timeout expired.
+[1746977387682] Product 1 (qty: 4) returned to the stock! | Stock: [product 0: 82, product 1: 74, product 2: 60, product 3: 82, product 4: 46, product 5: 37, product 6: 53, product 7: 65, product 8: 49, product 9: 82, product 10: 54]
+[1746977387682] Customer 0 did not complete purchase in time. Timeout expired.
+[1746977387682] Product 2 (qty: 10) returned to the stock! | Stock: [product 0: 82, product 1: 74, product 2: 70, product 3: 82, product 4: 46, product 5: 37, product 6: 53, product 7: 65, product 8: 49, product 9: 82, product 10: 54]
+[1746977387683] Customer 10 did not complete purchase in time. Timeout expired.
+[1746977387683] Product 5 (qty: 21) returned to the stock! | Stock: [product 0: 82, product 1: 74, product 2: 70, product 3: 82, product 4: 46, product 5: 58, product 6: 53, product 7: 65, product 8: 49, product 9: 82, product 10: 54]
+[1746977387683] Customer 6 did not complete purchase in time. Timeout expired.
+[1746977387683] Product 6 (qty: 29) returned to the stock! | Stock: [product 0: 82, product 1: 74, product 2: 70, product 3: 82, product 4: 46, product 5: 58, product 6: 82, product 7: 65, product 8: 49, product 9: 82, product 10: 54]

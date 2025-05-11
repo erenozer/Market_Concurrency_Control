@@ -155,7 +155,7 @@ void cleanupSystem(void) {
 void readConfigFile(const char* filename) {
     FILE* file = fopen(filename, "r");
     if (!file) {
-        printf("Error opening input file!\n");
+        printf("Error opening input file\n");
         exit(1);
     }
     
@@ -187,6 +187,7 @@ void readConfigFile(const char* filename) {
         }
         
         char* value = NULL;
+        // Check for configuration parameters
         if ((value = strstr(trimmed_line, "num_customers=")) != NULL) {
             value += strlen("num_customers=");
             config.num_customers = atoi(value);
@@ -205,7 +206,7 @@ void readConfigFile(const char* filename) {
         }
         else if ((value = strstr(trimmed_line, "initial_stock=")) != NULL) {
             if (config.num_products == 0) {
-                fprintf(stderr, "Error: num_products must be set before initial_stock\n");
+                printf("Error: num_products must be set before initial_stock\n");
                 exit(1);
             }
             
@@ -227,55 +228,65 @@ void readConfigFile(const char* filename) {
             }
             
             if (i != config.num_products) {
-                fprintf(stderr, "Error: incorrect number of initial stock values\n");
+                printf("Error: incorrect number of initial stock values\n");
                 exit(1);
             }
         }
     }
     
-    // Validate configuration
+    // Validate the input file  
     if (config.num_customers <= 0 || config.num_products <= 0 || 
         config.reservation_timeout_ms <= 0 || config.max_concurrent_payments <= 0 || 
         config.initial_stock == NULL) {
-        fprintf(stderr, "Error: invalid configuration\n");
+        printf("Error: invalid input.txt file\n");
         exit(1);
     }
     
     fclose(file);
 }
 
-// Print current stock status
+// Returns a string representation of the stock status of all products
 char* getStockStatus(void) {
-    static char buffer[100];
-    snprintf(buffer, sizeof(buffer), "product 0: %d, product 1: %d, product 2: %d", 
-             productStock[0], productStock[1], productStock[2]);
+    static char buffer[1024];
+    int offset = 0;
+    for (int i = 0; i < config.num_products; i++) {
+        offset += snprintf(buffer + offset, sizeof(buffer) - offset,
+                           "product %d: %d%s",
+                           i, productStock[i],
+                           (i + 1 < config.num_products) ? ", " : "");
+        if (offset >= sizeof(buffer)) break;
+    }
     return buffer;
 }
 
-// Try to reserve a product
+// Tries to reserve a product for a customer (regarding the stock)
 int tryReserveProduct(ProductRequest* request) {
+    // Check if product is already reserved
     pthread_mutex_lock(&stockMutex[request->product_id]);
     
+    // Check if the product is in stock
     if (productStock[request->product_id] >= request->quantity) {
+        // Reserve the product (decrease stock)
         productStock[request->product_id] -= request->quantity;
         long now = getTimestampMs();
         request->reservation_time = now;
         request->expiry_time = now + config.reservation_timeout_ms;
         request->is_reserved = 1;
-        // track reservation expiry
+        // Track reservation expiry
         addReservation(request->product_id, request->expiry_time);
         logAction("Customer %d tried to add product %d (qty: %d) to cart | Stock: [%s]", request->customer_id, request->product_id, request->quantity, getStockStatus());
         pthread_mutex_unlock(&stockMutex[request->product_id]);
         return 1;
     }
-    
+
+    // Product is not available, unlock mutex and return
     logAction("Customer %d tried to add product %d (qty: %d) but only %d units were available | Stock: [%s]", request->customer_id, request->product_id, request->quantity, productStock[request->product_id], getStockStatus());
     
     pthread_mutex_unlock(&stockMutex[request->product_id]);
     return 0;
 }
 
-// Try to purchase a product
+// Try to purchase a product after reservation
 int tryPurchaseProduct(ProductRequest* request) {
     pthread_mutex_lock(&paymentMutex);
     
@@ -354,7 +365,7 @@ void* processProductRequest(void* arg) {
         } else {
             pthread_mutex_unlock(&reservationMutex[request->product_id]);
         }
-        // after waiting, check if reservation expired due to purchase
+        // After waiting, check if reservation expired due to purchase
         if (wait_expiry) {
             pthread_mutex_lock(&reservationMutex[request->product_id]);
             int found = 0;
@@ -371,7 +382,7 @@ void* processProductRequest(void* arg) {
                 return NULL;
             }
         }
-        // single retry
+        // Single retry for reservation
         if (!tryReserveProduct(request)) {
             logAction("Customer %d retry attempt failed - product already reserved (or purchased) by another customer | Stock: [%s]", request->customer_id, getStockStatus());
             free(request);
@@ -432,6 +443,7 @@ void parseRequestGroups(const char* filename, RequestGroup** out_groups, int* ou
     groups[0].requests = malloc(groups[0].capacity * sizeof(ProductRequest*));
     groups_cnt = 1;
 
+    // Read until EOF 
     while (fgets(line, sizeof(line), file)) {
         if (line[0] == '\n' || line[0] == '\r') {
             // new group
@@ -446,6 +458,7 @@ void parseRequestGroups(const char* filename, RequestGroup** out_groups, int* ou
             continue;
         }
         int cid, pid, qty;
+        // Parse customer request: customer_id,product_id,quantity
         if (sscanf(line, "%d,%d,%d", &cid, &pid, &qty) == 3) {
             ProductRequest* req = malloc(sizeof(ProductRequest));
             req->customer_id = cid;
@@ -505,6 +518,7 @@ int main() {
     }
     free(groups);
 
+    // Cleanup system resources
     cleanupSystem();
     return 0;
 }
