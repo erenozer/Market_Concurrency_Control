@@ -493,7 +493,7 @@ int main() {
     int group_count;
     parseRequestGroups("input.txt", &groups, &group_count);
 
-    // Count total threads needed
+    // Count total threads needed for all groups and allocate thread array
     int total = 0;
     for (int i = 0; i < group_count; i++) total += groups[i].size;
     pthread_t* threads = malloc(total * sizeof(pthread_t));
@@ -504,14 +504,15 @@ int main() {
         for (int i = 0; i < groups[g].size; i++) {
             pthread_create(&threads[tidx++], NULL, processProductRequest, groups[g].requests[i]);
         }
-        // Optional small pause to simulate group concurrency start
+        // Delay between group creation, to simulate arrivals
         usleep(1000);
     }
 
-    // Wait for all threads
-    for (int i = 0; i < total; i++) pthread_join(threads[i], NULL);
-
-    // Cleanup groups
+    // Wait for all threads (customer requests) to finish
+    for (int i = 0; i < total; i++) {
+        pthread_join(threads[i], NULL);
+    }
+    // Cleanup groups of threads
     free(threads);
     for (int g = 0; g < group_count; g++) {
         free(groups[g].requests);
@@ -520,5 +521,6 @@ int main() {
 
     // Cleanup system resources
     cleanupSystem();
+    
     return 0;
 }
