@@ -1,0 +1,49 @@
+#ifndef MARKET_SIM_H
+#define MARKET_SIM_H
+
+#include <pthread.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+#include <unistd.h>
+#include <string.h>
+
+// System configuration
+typedef struct {
+    int num_customers;
+    int num_products;
+    int reservation_timeout_ms;
+    int max_concurrent_payments;
+    int* initial_stock;
+} SystemConfig;
+
+// Product request structure
+typedef struct {
+    int customer_id;
+    int product_id;
+    int quantity;
+    long reservation_time;  // Timestamp when product was reserved
+    int is_reserved;       // Flag to track if product is in cart
+} ProductRequest;
+
+// Global variables
+extern SystemConfig config;
+extern int* stock;                    // Current stock levels
+extern pthread_mutex_t* stock_mutex;  // Mutex for each product
+extern pthread_mutex_t payment_mutex; // Mutex for payment section
+extern pthread_cond_t payment_cond;   // Condition variable for payment slots
+extern int available_payment_slots;   // Available payment slots
+extern pthread_mutex_t log_mutex;     // Mutex for logging
+
+// Function declarations
+void init_system(void);
+void cleanup_system(void);
+void* process_product_request(void* arg);
+void log_action(const char* format, ...);
+int try_reserve_product(ProductRequest* request);
+void release_product(ProductRequest* request);
+int try_purchase_product(ProductRequest* request);
+void read_config_file(const char* filename);
+void print_stock_status(void);
+
+#endif // MARKET_SIM_H 

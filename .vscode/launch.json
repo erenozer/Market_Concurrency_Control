@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "C/C++ Runner: Debug Session",
+      "type": "lldb",
+      "request": "launch",
+      "args": [],
+      "cwd": "/Users/erenozer/Documents/ITU/opsys/150240719_HW2",
+      "program": "/Users/erenozer/Documents/ITU/opsys/150240719_HW2/build/Debug/outDebug"
+    }
+  ]
+}
