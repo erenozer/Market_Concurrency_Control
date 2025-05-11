@@ -272,7 +272,7 @@ void* process_product_request(void* arg) {
     }
 
     // Decide randomly whether to proceed to payment or allow timeout to expire
-    int will_purchase = 1;  // 50% chance to purchase
+    int will_purchase = rand % 2;  // 50% chance to purchase
     if (!will_purchase) {
         // Customer will not purchase; wait until reservation timeout to expire
         long now = get_timestamp_ms();
