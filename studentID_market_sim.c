@@ -11,6 +11,7 @@ pthread_cond_t payment_cond;
 int available_payment_slots;
 pthread_mutex_t log_mutex;
 
+
 // Get current timestamp in milliseconds
 long get_timestamp_ms() {
     struct timeval tv;
@@ -81,7 +82,7 @@ void cleanup_system(void) {
 void read_config_file(const char* filename) {
     FILE* file = fopen(filename, "r");
     if (!file) {
-        perror("Error opening input file");
+        printf("Error opening input file!\n");
         exit(1);
     }
     
@@ -302,6 +303,60 @@ void* process_product_request(void* arg) {
     return NULL;
 }
 
+// Parse input.txt into groups separated by blank lines
+void parse_request_groups(const char* filename, RequestGroup** out_groups, int* out_count) {
+    FILE* file = fopen(filename, "r");
+
+    if (!file) { 
+        printf("Error opening input file\n"); 
+        exit(1); 
+    }
+    char line[256];
+    // skip config header
+    for (int i = 0; i < 5; i++) fgets(line, sizeof(line), file);
+
+    int groups_cap = 4;
+    int groups_cnt = 0;
+    RequestGroup* groups = malloc(groups_cap * sizeof(RequestGroup));
+    // start first group
+    groups[0].size = 0;
+    groups[0].capacity = 4;
+    groups[0].requests = malloc(groups[0].capacity * sizeof(ProductRequest*));
+    groups_cnt = 1;
+
+    while (fgets(line, sizeof(line), file)) {
+        if (line[0] == '\n' || line[0] == '\r') {
+            // new group
+            if (groups_cnt == groups_cap) {
+                groups_cap *= 2;
+                groups = realloc(groups, groups_cap * sizeof(RequestGroup));
+            }
+            groups[groups_cnt].size = 0;
+            groups[groups_cnt].capacity = 4;
+            groups[groups_cnt].requests = malloc(groups[groups_cnt].capacity * sizeof(ProductRequest*));
+            groups_cnt++;
+            continue;
+        }
+        int cid, pid, qty;
+        if (sscanf(line, "%d,%d,%d", &cid, &pid, &qty) == 3) {
+            ProductRequest* req = malloc(sizeof(ProductRequest));
+            req->customer_id = cid;
+            req->product_id = pid;
+            req->quantity = qty;
+            req->is_reserved = 0;
+            RequestGroup* g = &groups[groups_cnt - 1];
+            if (g->size == g->capacity) {
+                g->capacity *= 2;
+                g->requests = realloc(g->requests, g->capacity * sizeof(ProductRequest*));
+            }
+            g->requests[g->size++] = req;
+        }
+    }
+    fclose(file);
+    *out_groups = groups;
+    *out_count = groups_cnt;
+}
+
 int main() {
     // Read configuration
     read_config_file("input.txt");
@@ -309,64 +364,39 @@ int main() {
     // Initialize system & print initial stock
     init_system();
 
-    
     // Seed random number generator
     srand(time(NULL));
     
-    // Read and process requests by groups
-    FILE* file = fopen("input.txt", "r");
-    if (!file) {
-        perror("Error opening input file");
-        cleanup_system();
-        return 1;
-    }
-    
-    char line[256];
-    // Skip configuration lines
-    for (int i = 0; i < 5; i++) {
-        fgets(line, sizeof(line), file);
-    }
+    // Parse customer requests into dynamic groups
+    RequestGroup* groups;
+    int group_count;
+    parse_request_groups("input.txt", &groups, &group_count);
 
-    pthread_t* threads = malloc(100 * sizeof(pthread_t));
-    int thread_count = 0;
-    ProductRequest* group_requests[100];
-    int group_size = 0;
+    // Count total threads needed
+    int total = 0;
+    for (int i = 0; i < group_count; i++) total += groups[i].size;
+    pthread_t* threads = malloc(total * sizeof(pthread_t));
+    int tidx = 0;
 
-    while (fgets(line, sizeof(line), file)) {
-        // Group separator on blank line
-        if (line[0] == '\n' || line[0] == '\r') {
-            // spawn threads for current group
-            for (int i = 0; i < group_size; i++) {
-                pthread_create(&threads[thread_count++], NULL,
-                               process_product_request, group_requests[i]);
-            }
-            group_size = 0;
-            continue;
+    // Spawn threads group by group
+    for (int g = 0; g < group_count; g++) {
+        for (int i = 0; i < groups[g].size; i++) {
+            pthread_create(&threads[tidx++], NULL, process_product_request, groups[g].requests[i]);
         }
-        // parse request line
-        int customer_id, product_id, quantity;
-        if (sscanf(line, "%d,%d,%d", &customer_id, &product_id, &quantity) == 3) {
-            ProductRequest* request = malloc(sizeof(ProductRequest));
-            request->customer_id = customer_id;
-            request->product_id = product_id;
-            request->quantity = quantity;
-            request->is_reserved = 0;
-            group_requests[group_size++] = request;
-        }
-    }
-    // spawn any remaining in last group
-    for (int i = 0; i < group_size; i++) {
-        pthread_create(&threads[thread_count++], NULL,
-                       process_product_request, group_requests[i]);
+        // Optional small pause to simulate group concurrency start
+        usleep(1000);
     }
 
-    // Wait for all threads to complete
-    for (int i = 0; i < thread_count; i++) {
-        pthread_join(threads[i], NULL);
-    }
+    // Wait for all threads
+    for (int i = 0; i < total; i++) pthread_join(threads[i], NULL);
 
+    // Cleanup groups
     free(threads);
-    fclose(file);
+    for (int g = 0; g < group_count; g++) {
+        free(groups[g].requests);
+    }
+    free(groups);
+
     cleanup_system();
     return 0;
 }

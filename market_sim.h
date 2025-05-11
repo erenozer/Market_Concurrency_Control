@@ -26,6 +26,13 @@ typedef struct {
     int is_reserved;        // Flag to track if product is in cart
 } ProductRequest;
 
+// Define a group of product requests
+typedef struct {
+    ProductRequest** requests;
+    int size;
+    int capacity;
+} RequestGroup;
+
 // Global variables
 extern SystemConfig config;
 extern int* stock;                    // Current stock levels
